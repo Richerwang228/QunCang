@@ -26,6 +26,17 @@ manifests, and fails closed when a result cannot be proven complete.
 > **Unofficial project.** QunCang uses the Telegram API and TDLib, but is not affiliated with,
 > endorsed by, or sponsored by Telegram. Telegram is a trademark of Telegram Messenger Inc.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/images/screenshots/01-welcome.png" width="30%" alt="QunCang welcome screen" />
+  <img src="docs/images/screenshots/02-home.png" width="30%" alt="QunCang home screen" />
+  <img src="docs/images/screenshots/03-complete.png" width="30%" alt="QunCang completed save screen" />
+</p>
+
+Captured from the app running on a clean Android 15 emulator. The completed task uses synthetic
+portfolio data; no personal Telegram account, chat, phone number, or credential appears here.
+
 ## Highlights
 
 - **Local-first:** no QunCang backend, account service, analytics SDK, or cloud media relay.

@@ -23,6 +23,17 @@ Android 分享菜单保存一条消息，也支持按群聊、发送者、日期
 > **非官方项目。** 群藏使用 Telegram API 与 TDLib，但不隶属于 Telegram，也没有获得
 > Telegram 的官方认可或赞助。Telegram 是 Telegram Messenger Inc. 的商标。
 
+## 应用截图
+
+<p align="center">
+  <img src="docs/images/screenshots/01-welcome.png" width="30%" alt="群藏欢迎页" />
+  <img src="docs/images/screenshots/02-home.png" width="30%" alt="群藏首页" />
+  <img src="docs/images/screenshots/03-complete.png" width="30%" alt="群藏保存完成页" />
+</p>
+
+截图来自全新 Android 15 模拟器中实际运行的应用。完成页使用虚构的作品集演示数据，不含真实
+Telegram 账号、群聊、手机号或凭据。
+
 ## 工程亮点
 
 - **本地优先：** 没有群藏自建后端、账号服务、统计 SDK 或云端媒体中转。
