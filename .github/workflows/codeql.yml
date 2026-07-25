@@ -45,7 +45,9 @@ jobs:
           build-mode: manual
 
       - name: Build analyzed source
-        run: ./gradlew :app:assembleDebug --stacktrace --no-daemon
+        # CodeQL's manual build must execute compilers in this job. A docs-only PR can otherwise
+        # restore every compilation task from Gradle's cache and leave CodeQL with no source seen.
+        run: ./gradlew :app:assembleDebug --rerun-tasks --no-build-cache --stacktrace --no-daemon
 
       - name: Perform CodeQL analysis
         uses: github/codeql-action/analyze@e4fba868fa4b1b91e1fdab776edc8cfbe6e9fb81 # v4
