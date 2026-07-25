@@ -1,0 +1,19 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic credential-shaped fixtures used by documentation and redaction/storage tests"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "match"
+paths = [
+  '''(^|/)telegram-secrets\.properties\.example$''',
+  '''(^|/)docs/(BUILDING|telegram-api-credentials)\.md$''',
+  '''(^|/)app/build\.gradle\.kts$''',
+  '''(^|/)core-storage/src/test/java/com/wangzexiang/quncang/storage/SafOutputStoreTest\.kt$''',
+]
+regexes = [
+  '''telegram\.api_hash=(REPLACE_WITH_EXACTLY_32_HEX_CHARACTERS|0123456789abcdef0123456789abcdef)''',
+  '''api_hash=0123456789abcdef0123456789abcdef''',
+  '''token = "(0123456789abcdef|fedcba9876543210)"''',
+]

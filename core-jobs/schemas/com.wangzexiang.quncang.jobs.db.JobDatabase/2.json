@@ -1,0 +1,761 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "7fa9663cce7e7e048b8c40286c6b8192",
+    "entities": [
+      {
+        "tableName": "export_jobs",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`jobId` TEXT NOT NULL, `parentJobId` TEXT, `accountLocalId` TEXT NOT NULL, `chatId` INTEGER NOT NULL, `encryptedChatTitle` BLOB, `rangeStartEpochSeconds` INTEGER, `rangeEndEpochSeconds` INTEGER, `includedTypeFlags` INTEGER NOT NULL, `encryptedTargetTreeUri` BLOB NOT NULL, `state` TEXT NOT NULL, `resumeFromState` TEXT, `ownerRunToken` TEXT, `ownerLeaseUntilEpochMillis` INTEGER, `scanNextFromMessageId` INTEGER, `checkpointVersion` INTEGER NOT NULL, `expectedItems` INTEGER NOT NULL, `scannedItems` INTEGER NOT NULL, `downloadedItems` INTEGER NOT NULL, `verifiedItems` INTEGER NOT NULL, `copiedItems` INTEGER NOT NULL, `failedItems` INTEGER NOT NULL, `expectedBytes` INTEGER NOT NULL, `copiedBytes` INTEGER NOT NULL, `retryAtEpochMillis` INTEGER, `lastFailureCode` TEXT, `createdAtEpochMillis` INTEGER NOT NULL, `updatedAtEpochMillis` INTEGER NOT NULL, PRIMARY KEY(`jobId`), FOREIGN KEY(`accountLocalId`) REFERENCES `accounts`(`accountLocalId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "jobId",
+            "columnName": "jobId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "parentJobId",
+            "columnName": "parentJobId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "accountLocalId",
+            "columnName": "accountLocalId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "chatId",
+            "columnName": "chatId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "encryptedChatTitle",
+            "columnName": "encryptedChatTitle",
+            "affinity": "BLOB"
+          },
+          {
+            "fieldPath": "rangeStartEpochSeconds",
+            "columnName": "rangeStartEpochSeconds",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "rangeEndEpochSeconds",
+            "columnName": "rangeEndEpochSeconds",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "includedTypeFlags",
+            "columnName": "includedTypeFlags",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "encryptedTargetTreeUri",
+            "columnName": "encryptedTargetTreeUri",
+            "affinity": "BLOB",
+            "notNull": true
+          },
+          {
+            "fieldPath": "state",
+            "columnName": "state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "resumeFromState",
+            "columnName": "resumeFromState",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ownerRunToken",
+            "columnName": "ownerRunToken",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ownerLeaseUntilEpochMillis",
+            "columnName": "ownerLeaseUntilEpochMillis",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "scanNextFromMessageId",
+            "columnName": "scanNextFromMessageId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "checkpointVersion",
+            "columnName": "checkpointVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "expectedItems",
+            "columnName": "expectedItems",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "scannedItems",
+            "columnName": "scannedItems",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "downloadedItems",
+            "columnName": "downloadedItems",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "verifiedItems",
+            "columnName": "verifiedItems",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "copiedItems",
+            "columnName": "copiedItems",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "failedItems",
+            "columnName": "failedItems",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "expectedBytes",
+            "columnName": "expectedBytes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "copiedBytes",
+            "columnName": "copiedBytes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "retryAtEpochMillis",
+            "columnName": "retryAtEpochMillis",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lastFailureCode",
+            "columnName": "lastFailureCode",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAtEpochMillis",
+            "columnName": "createdAtEpochMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtEpochMillis",
+            "columnName": "updatedAtEpochMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "jobId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_export_jobs_state_updatedAtEpochMillis",
+            "unique": false,
+            "columnNames": [
+              "state",
+              "updatedAtEpochMillis"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_export_jobs_state_updatedAtEpochMillis` ON `${TABLE_NAME}` (`state`, `updatedAtEpochMillis`)"
+          },
+          {
+            "name": "index_export_jobs_accountLocalId",
+            "unique": false,
+            "columnNames": [
+              "accountLocalId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_export_jobs_accountLocalId` ON `${TABLE_NAME}` (`accountLocalId`)"
+          },
+          {
+            "name": "index_export_jobs_parentJobId",
+            "unique": false,
+            "columnNames": [
+              "parentJobId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_export_jobs_parentJobId` ON `${TABLE_NAME}` (`parentJobId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "accounts",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "accountLocalId"
+            ],
+            "referencedColumns": [
+              "accountLocalId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "accounts",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`accountLocalId` TEXT NOT NULL, `encryptedDisplayName` BLOB, `encryptedPhoneNumber` BLOB, `lastAuthenticatedAtEpochMillis` INTEGER, `createdAtEpochMillis` INTEGER NOT NULL, `updatedAtEpochMillis` INTEGER NOT NULL, PRIMARY KEY(`accountLocalId`))",
+        "fields": [
+          {
+            "fieldPath": "accountLocalId",
+            "columnName": "accountLocalId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "encryptedDisplayName",
+            "columnName": "encryptedDisplayName",
+            "affinity": "BLOB"
+          },
+          {
+            "fieldPath": "encryptedPhoneNumber",
+            "columnName": "encryptedPhoneNumber",
+            "affinity": "BLOB"
+          },
+          {
+            "fieldPath": "lastAuthenticatedAtEpochMillis",
+            "columnName": "lastAuthenticatedAtEpochMillis",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "createdAtEpochMillis",
+            "columnName": "createdAtEpochMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtEpochMillis",
+            "columnName": "updatedAtEpochMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "accountLocalId"
+          ]
+        }
+      },
+      {
+        "tableName": "job_sender_selections",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`jobId` TEXT NOT NULL, `senderId` INTEGER NOT NULL, `senderKind` TEXT NOT NULL, `encryptedDisplayName` BLOB, PRIMARY KEY(`jobId`, `senderId`, `senderKind`), FOREIGN KEY(`jobId`) REFERENCES `export_jobs`(`jobId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "jobId",
+            "columnName": "jobId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "senderId",
+            "columnName": "senderId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "senderKind",
+            "columnName": "senderKind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "encryptedDisplayName",
+            "columnName": "encryptedDisplayName",
+            "affinity": "BLOB"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "jobId",
+            "senderId",
+            "senderKind"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_job_sender_selections_jobId",
+            "unique": false,
+            "columnNames": [
+              "jobId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_job_sender_selections_jobId` ON `${TABLE_NAME}` (`jobId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "export_jobs",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "jobId"
+            ],
+            "referencedColumns": [
+              "jobId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "message_items",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`jobId` TEXT NOT NULL, `chatId` INTEGER NOT NULL, `messageId` INTEGER NOT NULL, `ordinal` INTEGER NOT NULL, `senderId` INTEGER NOT NULL, `senderKind` TEXT NOT NULL, `sentAtEpochSeconds` INTEGER NOT NULL, `messageType` TEXT NOT NULL, `albumId` INTEGER, `encryptedContentPayload` BLOB, `encryptedMediaReference` BLOB, `status` TEXT NOT NULL, `createdAtEpochMillis` INTEGER NOT NULL, `updatedAtEpochMillis` INTEGER NOT NULL, PRIMARY KEY(`jobId`, `chatId`, `messageId`), FOREIGN KEY(`jobId`) REFERENCES `export_jobs`(`jobId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "jobId",
+            "columnName": "jobId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "chatId",
+            "columnName": "chatId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "messageId",
+            "columnName": "messageId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ordinal",
+            "columnName": "ordinal",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "senderId",
+            "columnName": "senderId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "senderKind",
+            "columnName": "senderKind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sentAtEpochSeconds",
+            "columnName": "sentAtEpochSeconds",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "messageType",
+            "columnName": "messageType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "albumId",
+            "columnName": "albumId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "encryptedContentPayload",
+            "columnName": "encryptedContentPayload",
+            "affinity": "BLOB"
+          },
+          {
+            "fieldPath": "encryptedMediaReference",
+            "columnName": "encryptedMediaReference",
+            "affinity": "BLOB"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtEpochMillis",
+            "columnName": "createdAtEpochMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtEpochMillis",
+            "columnName": "updatedAtEpochMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "jobId",
+            "chatId",
+            "messageId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_message_items_jobId",
+            "unique": false,
+            "columnNames": [
+              "jobId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_message_items_jobId` ON `${TABLE_NAME}` (`jobId`)"
+          },
+          {
+            "name": "index_message_items_jobId_ordinal",
+            "unique": true,
+            "columnNames": [
+              "jobId",
+              "ordinal"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_message_items_jobId_ordinal` ON `${TABLE_NAME}` (`jobId`, `ordinal`)"
+          },
+          {
+            "name": "index_message_items_jobId_status",
+            "unique": false,
+            "columnNames": [
+              "jobId",
+              "status"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_message_items_jobId_status` ON `${TABLE_NAME}` (`jobId`, `status`)"
+          },
+          {
+            "name": "index_message_items_jobId_senderId",
+            "unique": false,
+            "columnNames": [
+              "jobId",
+              "senderId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_message_items_jobId_senderId` ON `${TABLE_NAME}` (`jobId`, `senderId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "export_jobs",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "jobId"
+            ],
+            "referencedColumns": [
+              "jobId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "download_items",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`jobId` TEXT NOT NULL, `chatId` INTEGER NOT NULL, `messageId` INTEGER NOT NULL, `tdlibFileId` INTEGER, `mediaKind` TEXT NOT NULL, `mimeType` TEXT, `expectedBytes` INTEGER, `downloadedBytes` INTEGER NOT NULL, `actualBytes` INTEGER, `sha256` TEXT, `decodedWidth` INTEGER, `decodedHeight` INTEGER, `durationMillis` INTEGER, `tailSampleTimeMillis` INTEGER, `decodedTailFrame` INTEGER, `tempRelativeName` TEXT, `targetRelativeName` TEXT NOT NULL, `encryptedTargetDocumentUri` BLOB, `status` TEXT NOT NULL, `attemptCount` INTEGER NOT NULL, `attemptGeneration` INTEGER NOT NULL, `downloadedMilestone` INTEGER NOT NULL, `verifiedMilestone` INTEGER NOT NULL, `copiedMilestone` INTEGER NOT NULL, `failedMilestone` INTEGER NOT NULL, `retryAtEpochMillis` INTEGER, `failureCode` TEXT, `createdAtEpochMillis` INTEGER NOT NULL, `updatedAtEpochMillis` INTEGER NOT NULL, PRIMARY KEY(`jobId`, `chatId`, `messageId`), FOREIGN KEY(`jobId`, `chatId`, `messageId`) REFERENCES `message_items`(`jobId`, `chatId`, `messageId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "jobId",
+            "columnName": "jobId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "chatId",
+            "columnName": "chatId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "messageId",
+            "columnName": "messageId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tdlibFileId",
+            "columnName": "tdlibFileId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "mediaKind",
+            "columnName": "mediaKind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mimeType",
+            "columnName": "mimeType",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "expectedBytes",
+            "columnName": "expectedBytes",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "downloadedBytes",
+            "columnName": "downloadedBytes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "actualBytes",
+            "columnName": "actualBytes",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sha256",
+            "columnName": "sha256",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "decodedWidth",
+            "columnName": "decodedWidth",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "decodedHeight",
+            "columnName": "decodedHeight",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "durationMillis",
+            "columnName": "durationMillis",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "tailSampleTimeMillis",
+            "columnName": "tailSampleTimeMillis",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "decodedTailFrame",
+            "columnName": "decodedTailFrame",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "tempRelativeName",
+            "columnName": "tempRelativeName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "targetRelativeName",
+            "columnName": "targetRelativeName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "encryptedTargetDocumentUri",
+            "columnName": "encryptedTargetDocumentUri",
+            "affinity": "BLOB"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "attemptCount",
+            "columnName": "attemptCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "attemptGeneration",
+            "columnName": "attemptGeneration",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "downloadedMilestone",
+            "columnName": "downloadedMilestone",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "verifiedMilestone",
+            "columnName": "verifiedMilestone",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "copiedMilestone",
+            "columnName": "copiedMilestone",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "failedMilestone",
+            "columnName": "failedMilestone",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "retryAtEpochMillis",
+            "columnName": "retryAtEpochMillis",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "failureCode",
+            "columnName": "failureCode",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAtEpochMillis",
+            "columnName": "createdAtEpochMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtEpochMillis",
+            "columnName": "updatedAtEpochMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "jobId",
+            "chatId",
+            "messageId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_download_items_jobId_chatId_messageId",
+            "unique": false,
+            "columnNames": [
+              "jobId",
+              "chatId",
+              "messageId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_download_items_jobId_chatId_messageId` ON `${TABLE_NAME}` (`jobId`, `chatId`, `messageId`)"
+          },
+          {
+            "name": "index_download_items_jobId_status_retryAtEpochMillis",
+            "unique": false,
+            "columnNames": [
+              "jobId",
+              "status",
+              "retryAtEpochMillis"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_download_items_jobId_status_retryAtEpochMillis` ON `${TABLE_NAME}` (`jobId`, `status`, `retryAtEpochMillis`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "message_items",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "jobId",
+              "chatId",
+              "messageId"
+            ],
+            "referencedColumns": [
+              "jobId",
+              "chatId",
+              "messageId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "job_events",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`eventId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `jobId` TEXT NOT NULL, `eventType` TEXT NOT NULL, `failureCode` TEXT, `itemOrdinal` INTEGER, `occurredAtEpochMillis` INTEGER NOT NULL, FOREIGN KEY(`jobId`) REFERENCES `export_jobs`(`jobId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "eventId",
+            "columnName": "eventId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jobId",
+            "columnName": "jobId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "eventType",
+            "columnName": "eventType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "failureCode",
+            "columnName": "failureCode",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "itemOrdinal",
+            "columnName": "itemOrdinal",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "occurredAtEpochMillis",
+            "columnName": "occurredAtEpochMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "eventId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_job_events_jobId_occurredAtEpochMillis",
+            "unique": false,
+            "columnNames": [
+              "jobId",
+              "occurredAtEpochMillis"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_job_events_jobId_occurredAtEpochMillis` ON `${TABLE_NAME}` (`jobId`, `occurredAtEpochMillis`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "export_jobs",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "jobId"
+            ],
+            "referencedColumns": [
+              "jobId"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '7fa9663cce7e7e048b8c40286c6b8192')"
+    ]
+  }
+}

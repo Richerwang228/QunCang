@@ -1,0 +1,70 @@
+name: Bug report
+description: Report a reproducible QunCang problem using synthetic or redacted data.
+title: "[Bug]: "
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include phone numbers, login/2FA codes, API hashes, session files,
+        private message links, real chat/media data, keystores, passwords or unredacted reports.
+        Security issues must follow SECURITY.md instead of this form.
+  - type: input
+    id: version
+    attributes:
+      label: QunCang version or commit
+      placeholder: v0.1.0 or commit SHA
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and OS
+      placeholder: Pixel 7, Android 15
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Login/session
+        - Single-message save
+        - Batch selection
+        - Background progress/recovery
+        - Storage/output
+        - Result verification/open/share
+        - Build/development
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Use a test account and synthetic names/content.
+      placeholder: |
+        1. Open ...
+        2. Choose ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I removed all real account, chat, media, credential and signing data.
+          required: true

@@ -1,0 +1,43 @@
+.gradle/
+.gradle-user-home/
+.kotlin/
+.idea/
+**/build/
+local.properties
+*.iml
+.DS_Store
+*.log
+*.hprof
+*.dump
+.env
+.env.*
+!.env.example
+captures/
+device-dumps/
+test-results-local/
+
+# Local credentials and release signing material must never be committed.
+telegram-secrets.properties
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+release-private/
+private-release/
+secrets/release/
+local-release/
+
+# Reproducible TDLib host build workspace. Shippable outputs live in tdlib-runtime.
+.tdlib-build/
+
+# Private/raw research artifacts are kept locally, not in the public repository.
+/Telegram群聊指定成员媒体归档工具规划书.docx
+/docs/build_telegram_plan_docx.py
+/docs/audits/
+/docs/qa/
+/docs/plans/2026-07-16-android-local-telegram-archiver.md
+/docs/plans/2026-07-16-telegram-media-archiver.md
+/docs/plans/2026-07-18-quncang-consumer-ux-design.md
+/docs/plans/2026-07-25-github-open-source-release.md
+/scripts/verify-gate-c-force-stop.sh

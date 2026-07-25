@@ -1,0 +1,14 @@
+tdlib.commit=1b08c83bc07888e4b0a6150d36c1364ff03cf930
+tdlib.version=1.8.66
+tdlib.source.sha256=c2ce562d15055a2f21be91392d096352f89c17b3dfafe6a9085a89905784ea3f
+android.ndk=28.2.13676358
+android.cmake=3.22.1
+openssl.version=3.5.7
+openssl.source.sha256=a8c0d28a529ca480f9f36cf5792e2cd21984552a3c8e4aa11a24aa31aeac98e8
+abis=arm64-v8a,x86_64
+linker.max_page_size=16384
+native_build_seconds=798
+33183440b2734616da9e073ea9e3e5ce8dd38758220fcd53f9fc0393b82a96be  generated/jniLibs/arm64-v8a/libtdjni.so
+adf4c93c643a9411462a41d80436ba49c573a3a151fb92ae131bafc9525887b6  generated/jniLibs/x86_64/libtdjni.so
+ea37f5c3f2cb894ad14381a22e1c6ca22affbaa25346669ff117e0b489e6eabe  generated/java/org/drinkless/tdlib/Client.java
+c02d4761cfa567a2a4418437b74a2499a44d4cd62091c9e8322ccb2773c48d84  generated/java/org/drinkless/tdlib/TdApi.java
