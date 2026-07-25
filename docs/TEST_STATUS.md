@@ -33,14 +33,15 @@ Candidate `v0.1.0` evidence:
 - package: `com.wangzexiang.quncang`
 - SDK range: minimum 29, target 35
 - ABI: `arm64-v8a`
-- APK SHA-256: `856f343e6a75656ff1334e8acffdea659e453a827ee3dadc3fc351b73339f988`
+- APK SHA-256: published with each GitHub Release because the APK embeds source revision
+  metadata and therefore changes with the tagged commit
 - signing-certificate SHA-256:
   `96239722a9f695c7462c15a6242e1657cab8ecf92596572377ceca08a0f1cc57`
 
 The same public-tree CI command was also run from a fresh staged export with a new
 `GRADLE_USER_HOME`; all 426 tasks completed successfully without private configuration or
-pre-existing build outputs. A GitHub Release must publish this exact APK or generate and
-document a new checksum.
+pre-existing build outputs. The GitHub Release notes and attached release metadata are the
+canonical checksum record for the tagged APK.
 
 ## Previously exercised Android evidence
 
